@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trek-Fit Planner</title>
+  <style>
+:root {
+  --bg: linear-gradient(120deg, #0c0c0c, #141414);
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --blur: 20px;
+  --border: rgba(255, 94, 0, 0.3);
+  --accent: #ff5e00;
+  --text-light: #f0f0f0;
+  --text-muted: #aaa;
+  --font: 'Poppins', sans-serif;
+  --shadow: 0 10px 40px rgba(255, 94, 0, 0.2);
+  --glow: 0 0 12px rgba(255, 94, 0, 0.6);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  font-family: var(--font);
+  color: var(--text-light);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 1rem;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff5e00, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  text-shadow: var(--glow);
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+/* CONTAINER */
+.container {
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--shadow);
+  animation: floatUp 0.8s ease forwards;
+}
+
+/* SELECT DROPDOWNS */
+select {
+  width: 100%;
+  padding: 1rem 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.07);
+  color: var(--text-light);
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: var(--font);
+  transition: all 0.25s ease;
+  appearance: none;
+  position: relative;
+  background-image: url("data:image/svg+xml,%3Csvg fill='%23ff5e00' height='24' viewBox='0 0 24 24' width='24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 10px rgba(255, 94, 0, 0.4);
+}
+
+select option {
+  background: #121212;
+  color: #f0f0f0;
+}
+
+/* RESULT CARD */
+.result {
+  margin-top: 1.2rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.6;
+  box-shadow: var(--glow);
+  transition: 0.3s ease;
+  animation: fadeIn 1s ease;
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 3rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-style: italic;
+  animation: fadeIn 2s ease;
+}
+
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* MOBILE STYLES */
+@media (max-width: 500px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  .container {
+    padding: 2rem 1.5rem;
+  }
+
+  select {
+    font-size: 1rem;
+    padding: 0.9rem;
+  }
+
+  .result {
+    font-size: 1.05rem;
+    padding: 1.2rem;
+  }
+}
+
+
+
+  </style>
+</head>
+<body>
+  <h1>Trek-Fit Workout Planner</h1>
+  <div class="container">
+    <select id="weekSelector">
+      <option value="">Select Week</option>
+      <option value="WEEK 1">Week 1</option>
+      <option value="WEEK 2">Week 2</option>
+      <option value="WEEK 3">Week 3</option>
+      <option value="WEEK 4">Week 4</option>
+      <option value="WEEK 5">Week 5</option>
+      <option value="WEEK 6">Week 6</option>
+    </select>
+
+    <select id="daySelector">
+      <option value="">Select Day</option>
+      <option value="Monday">Monday</option>
+      <option value="Tuesday">Tuesday</option>
+      <option value="Wednesday">Wednesday</option>
+      <option value="Thursday">Thursday</option>
+      <option value="Friday">Friday</option>
+      <option value="Saturday">Saturday</option>
+      <option value="Sunday">Sunday</option>
+    </select>
+
+    <div class="result" id="workoutDisplay">Select a week and day to view your workout plan.</div>
+  </div>
+
+  <div class="footer">
+    Pro Tip: Warm up before every session. Cool down like a monk.
+  </div>
+
+  <script>
+    const workouts = {
+      "WEEK 1": {
+        Monday: "6 km jog",
+        Tuesday: "Strength Training",
+        Wednesday: "7 km walk + 3 km run + 5 km walk",
+        Thursday: "Strength Training",
+        Friday: "rest",
+        Saturday: "9 km jog/run",
+        Sunday: "Cross Training"
+      },
+      "WEEK 2": {
+        Monday: "5 km walk + 5 km run + 6 km walk",
+        Tuesday: "rest",
+        Wednesday: "6 km jog",
+        Thursday: "Strength Training",
+        Friday: "rest",
+        Saturday: "Strength Training",
+        Sunday: "Cross Training"
+      },
+      "WEEK 3": {
+        Monday: "7 km walk + 5 km jog + 7 km walk + 1 km hard run",
+        Tuesday: "Strength Training",
+        Wednesday: "1 km walk + 2 min hard run + 5 km walk + 2 min hard run + 5 km walk + 2 min hard run + 4 km walk + 3 km jog",
+        Thursday: "Strength Training",
+        Friday: "rest",
+        Saturday: "8 km run",
+        Sunday: "Cross Training"
+      },
+      "WEEK 4": {
+        Monday: "7 km run",
+        Tuesday: "Strength Training",
+        Wednesday: "8 km run",
+        Thursday: "Strength Training",
+        Friday: "rest",
+        Saturday: "10 km run",
+        Sunday: "Cross Training"
+      },
+      "WEEK 5": {
+        Monday: "10 km run",
+        Tuesday: "Strength Training",
+        Wednesday: "11 km run",
+        Thursday: "Strength Training",
+        Friday: "rest",
+        Saturday: "13 km run",
+        Sunday: "Cross Training"
+      },
+      "WEEK 6": {
+        Monday: "13 km run",
+        Tuesday: "Strength Training",
+        Wednesday: "13 km run",
+        Thursday: "Strength Training",
+        Friday: "rest",
+        Saturday: "14 km run",
+        Sunday: "Cross Training"
+      }
+    };
+
+    const weekSelector = document.getElementById("weekSelector");
+    const daySelector = document.getElementById("daySelector");
+    const display = document.getElementById("workoutDisplay");
+
+    function updateWorkout() {
+      const week = weekSelector.value;
+      const day = daySelector.value;
+
+      if (week && day) {
+        display.textContent = workouts[week][day] || "No workout planned.";
+      } else {
+        display.textContent = "Select a week and day to view your workout plan.";
+      }
+    }
+
+    weekSelector.addEventListener("change", updateWorkout);
+    daySelector.addEventListener("change", updateWorkout);
+  </script>
+</body>
+</html>
